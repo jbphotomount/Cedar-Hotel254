@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cedar Hotel Meru</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #fdfdfd;
+      color: #222;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 15px 50px;
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+      z-index: 999;
+    }
+
+    header h1 {
+      font-family: "Playfair Display", serif;
+      color: #065f46;
+      margin: 0;
+      font-size: 26px;
+    }
+
+    nav a {
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    nav a:hover {
+      color: #d97706;
+    }
+
+    .hero {
+      height: 100vh;
+      background: url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 50px;
+    }
+
+    .hero h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 65px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    section {
+      padding: 110px 70px;
+    }
+
+    section h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 45px;
+      color: #065f46;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #d97706;
+      margin: 8px 0;
+    }
+
+    /* Admin */
+    .admin-panel {
+      background: #065f46;
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 900px;
+      margin: auto;
+      color: white;
+    }
+
+    .admin-panel input,
+    .admin-panel textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 12px;
+      border: none;
+    }
+
+    .admin-panel button {
+      width: 100%;
+      padding: 14px;
+      background: #d97706;
+      border: none;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+      margin-top: 10px;
+    }
+
+    .admin-panel button:hover {
+      background: #b45309;
+    }
+
+    .deleteBtn {
+      background: red;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: none;
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    footer {
+      background: #111;
+      padding: 50px;
+      color: white;
+      text-align: center;
+    }
+
+    #loginBox {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    #loginBox input {
+      padding: 12px;
+      border-radius: 12px;
+      width: 250px;
+      border: 1px solid #ccc;
+    }
+
+    #loginBox button {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      background: #065f46;
+      color: white;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h1 id="hotelNameDisplay">Cedar Hotel</h1>
+    <nav>
+      <a href="#rooms">Rooms</a>
+      <a href="#food">Food</a>
+      <a href="#staff">Staff</a>
+      <a href="#admin">Admin</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div>
+      <h2 id="heroTitle">Luxury & Dining in Meru</h2>
+      <p id="heroDesc">
+        Experience comfort, delicious cuisine, and world-class hospitality along Meru–Maua Road.
+      </p>
+    </div>
+  </div>
+
+  <!-- Rooms -->
+  <section id="rooms">
+    <h3>Luxury Rooms</h3>
+    <div class="grid" id="roomsGrid"></div>
+  </section>
+
+  <!-- Food -->
+  <section id="food">
+    <h3>Signature Food Menu</h3>
+    <div class="grid" id="foodGrid"></div>
+  </section>
+
+  <!-- Staff -->
+  <section id="staff">
+    <h3>Meet Our Team</h3>
+    <div class="grid" id="staffGrid"></div>
+  </section>
+
+  <!-- Admin -->
+  <section id="admin">
+    <h3>Admin Dashboard</h3>
+
+    <div id="loginBox">
+      <input type="password" id="adminPass" placeholder="Enter Admin Password">
+      <button onclick="loginAdmin()">Login</button>
+    </div>
+
+    <div id="adminPanel" style="display:none;" class="admin-panel">
+
+      <h2>Edit Website Identity</h2>
+      <input id="hotelNameInput" placeholder="Hotel Name">
+      <input id="heroTitleInput" placeholder="Hero Title">
+      <textarea id="heroDescInput" placeholder="Hero Description"></textarea>
+
+      <button onclick="saveSiteInfo()">Save Website Info</button>
+
+      <hr><br>
+
+      <h2>Add New Room</h2>
+      <input id="roomTitle" placeholder="Room Title">
+      <input id="roomPrice" placeholder="Room Price">
+      <textarea id="roomDesc" placeholder="Room Description"></textarea>
+      <input type="file" id="roomImage">
+      <button onclick="addRoom()">Publish Room</button>
+
+      <hr><br>
+
+      <h2>Add Food Item</h2>
+      <input id="foodTitle" placeholder="Food Name">
+      <input id="foodPrice" placeholder="Food Price">
+      <textarea id="foodDesc" placeholder="Food Description"></textarea>
+      <input type="file" id="foodImage">
+      <button onclick="addFood()">Publish Food</button>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Cedar Hotel Meru. Luxury Dining & Hospitality.</p>
+  </footer>
+
+  <script>
+    /* Data Storage */
+    let siteInfo = JSON.parse(localStorage.getItem("siteInfo")) || {
+      hotelName: "Cedar Hotel",
+      heroTitle: "Luxury & Dining in Meru",
+      heroDesc: "Experience comfort, delicious cuisine, and world-class hospitality."
+    };
+
+    let rooms = JSON.parse(localStorage.getItem("rooms")) || [];
+    let foodMenu = JSON.parse(localStorage.getItem("foodMenu")) || [];
+
+    /* Render Functions */
+    function renderRooms() {
+      document.getElementById("roomsGrid").innerHTML =
+        rooms.map((r, i) => `
+          <div class="card">
+            <img src="${r.img}">
+            <div class="card-content">
+              <h4>${r.title}</h4>
+              <p class="price">${r.price}</p>
+              <p>${r.desc}</p>
+              <button class="deleteBtn" onclick="deleteRoom(${i})">Delete</button>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    function renderFood() {
+      document.getElementById("foodGrid").innerHTML =
+        foodMenu.map((f, i) => `
+          <div class="card">
+            <img src="${f.img}">
+            <div class="card-content">
+              <h4>${f.title}</h4>
+              <p class="price">${f.price}</p>
+              <p>${f.desc}</p>
+              <button class="deleteBtn" onclick="deleteFood(${i})">Delete</button>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    function renderSiteInfo() {
+      document.getElementById("hotelNameDisplay").innerText = siteInfo.hotelName;
+      document.getElementById("heroTitle").innerText = siteInfo.heroTitle;
+      document.getElementById("heroDesc").innerText = siteInfo.heroDesc;
+    }
+
+    /* Admin Login */
+    function loginAdmin() {
+      let pass = document.getElementById("adminPass").value;
+      if (pass === "admin123") {
+        document.getElementById("adminPanel").style.display = "block";
+        alert("Welcome Admin!");
+      } else {
+        alert("Wrong Password!");
+      }
+    }
+
+    /* Save Site Info */
+    function saveSiteInfo() {
+      siteInfo.hotelName = document.getElementById("hotelNameInput").value;
+      siteInfo.heroTitle = document.getElementById("heroTitleInput").value;
+      siteInfo.heroDesc = document.getElementById("heroDescInput").value;
+
+      localStorage.setItem("siteInfo", JSON.stringify(siteInfo));
+      renderSiteInfo();
+      alert("Website Updated Successfully!");
+    }
+
+    /* Add Room */
+    function addRoom() {
+      let file = document.getElementById("roomImage").files[0];
+      if (!file) return alert("Upload Room Image!");
+
+      let reader = new FileReader();
+      reader.onload = function(e) {
+        rooms.push({
+          title: roomTitle.value,
+          price: roomPrice.value,
+          desc: roomDesc.value,
+          img: e.target.result
+        });
+
+        localStorage.setItem("rooms", JSON.stringify(rooms));
+        renderRooms();
+        alert("Room Published!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* Add Food */
+    function addFood() {
+      let file = document.getElementById("foodImage").files[0];
+      if (!file) return alert("Upload Food Image!");
+
+      let reader = new FileReader();
+      reader.onload = function(e) {
+        foodMenu.push({
+          title: foodTitle.value,
+          price: foodPrice.value,
+          desc: foodDesc.value,
+          img: e.target.result
+        });
+
+        localStorage.setItem("foodMenu", JSON.stringify(foodMenu));
+        renderFood();
+        alert("Food Published!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* Delete */
+    function deleteRoom(i) {
+      rooms.splice(i, 1);
+      localStorage.setItem("rooms", JSON.stringify(rooms));
+      renderRooms();
+    }
+
+    function deleteFood(i) {
+      foodMenu.splice(i, 1);
+      localStorage.setItem("foodMenu", JSON.stringify(foodMenu));
+      renderFood();
+    }
+
+    /* Initial Load */
+    renderSiteInfo();
+    renderRooms();
+    renderFood();
+  </script>
+
+</body>
+</html>
